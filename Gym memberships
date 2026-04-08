@@ -1,0 +1,66 @@
+import React, { useState } from "react";
+
+function GymApp() {
+  const [members, setMembers] = useState([]);
+  const [name, setName] = useState("");
+  const [plan, setPlan] = useState("");
+
+  // Add member
+  const addMember = () => {
+    if (name === "" || plan === "") return;
+
+    const newMember = {
+      id: Date.now(),
+      name: name,
+      plan: plan,
+    };
+
+    setMembers([...members, newMember]);
+    setName("");
+    setPlan("");
+  };
+
+  // Delete member
+  const deleteMember = (id) => {
+    const updated = members.filter((member) => member.id !== id);
+    setMembers(updated);
+  };
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <h1>🏋️ Gym Membership Management</h1>
+
+      {/* Input Section */}
+      <input
+        type="text"
+        placeholder="Enter Name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+
+      <input
+        type="text"
+        placeholder="Enter Plan (Monthly/Yearly)"
+        value={plan}
+        onChange={(e) => setPlan(e.target.value)}
+      />
+
+      <button onClick={addMember}>Add Member</button>
+
+      {/* Members List */}
+      <h2>Members List</h2>
+      <ul>
+        {members.map((member) => (
+          <li key={member.id}>
+            {member.name} - {member.plan}
+            <button onClick={() => deleteMember(member.id)}>
+              Delete
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default GymApp;
